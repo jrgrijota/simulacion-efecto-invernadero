@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efecto invernadero — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Sube o baja el CO₂ del aire y mira qué le pasa al infrarrojo que emite la Tierra: sigue un fotón, compara la energía que entra y la que sale y espera al nuevo equilibrio. Y comprueba en un tubo qué gases absorben el infrarrojo.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/efecto-invernadero/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'efecto-invernadero/';})();</script>
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-efecto-invernadero"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-tierra">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-efecto-invernadero-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs><clipPath id="icono-recorte"><rect x="2.4" y="2.4" width="35.2" height="35.2" rx="9.8"/></clipPath></defs>
+                <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#0a1d38" stroke="#071a2b" stroke-width="2.4"/>
+                <g clip-path="url(#icono-recorte)">
+                    <circle cx="20" cy="58" r="40" fill="none" stroke="#8fd2ff" stroke-width="5" opacity=".35"/>
+                    <circle cx="20" cy="58" r="34" fill="#2377bd" stroke="#bfe6ff" stroke-width="2"/>
+                </g>
+                <circle cx="10" cy="10" r="4.5" fill="#ffe9a2"/>
+                <path d="M18 19 q3 -5 6 0 t6 0" stroke="#ff7a66" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <h1>Efecto invernadero</h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Modo">
+            <button type="button" class="carril-btn" id="modo-tierra" data-modo="tierra" role="tab" aria-selected="true">La Tierra y el Sol</button>
+            <button type="button" class="carril-btn" id="modo-tubo" data-modo="tubo" role="tab" aria-selected="false"><span class="solo-ancho">El experimento del tubo</span><span class="solo-movil">El tubo</span></button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: gas del tubo (modo 2) · frase · tiempo, ir al equilibrio y reiniciar ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label solo-tubo" id="lab-gas">Gas del tubo</span>
+        <div class="carril gases solo-tubo" role="radiogroup" aria-labelledby="lab-gas">
+            <button type="button" class="carril-btn" data-gas="n2" role="radio" aria-checked="false" aria-label="Nitrógeno"><span class="punto" style="--c:#4f86e8"></span>N₂</button>
+            <button type="button" class="carril-btn" data-gas="o2" role="radio" aria-checked="false" aria-label="Oxígeno"><span class="punto" style="--c:#e2574c"></span>O₂</button>
+            <button type="button" class="carril-btn" data-gas="aire" role="radio" aria-checked="false"><span class="punto" style="--c:#9fb3c4"></span>Aire</button>
+            <button type="button" class="carril-btn" data-gas="co2" role="radio" aria-checked="true" aria-label="Dióxido de carbono"><span class="punto" style="--c:#56616c"></span>CO₂</button>
+            <button type="button" class="carril-btn" data-gas="vapor" role="radio" aria-checked="false" aria-label="Vapor de agua"><span class="punto" style="--c:#7cc4ff"></span>Vapor</button>
+            <button type="button" class="carril-btn" data-gas="metano" role="radio" aria-checked="false"><span class="punto" style="--c:#b6e07a"></span>Metano</button>
+            <button type="button" class="carril-btn" data-gas="ozono" role="radio" aria-checked="false"><span class="punto" style="--c:#c3a3ff"></span>Ozono</button>
+        </div>
+        <p id="frase" class="sus-info"></p>
+        <div class="acciones-sim">
+            <div id="transporte" class="transporte-hueco solo-tierra"></div>
+            <button id="btn-equilibrio" type="button" class="boton-suelto solo-tierra" aria-keyshortcuts="E" title="Avanza deprisa hasta que entre y salga la misma energía (E)"><span aria-hidden="true">⏩</span><span class="solo-ancho"> Ir al equilibrio</span></button>
+            <button id="btn-reiniciar" type="button" class="boton-suelto" aria-keyshortcuts="R" title="Volver al principio (R)" aria-label="Reiniciar"><span aria-hidden="true">↺</span><span class="solo-ancho"> Reiniciar</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- Mandos de «La Tierra y el Sol», en la franja de abajo de la tarjeta de la escena -->
+                <div id="mandos-tierra" class="mandos-lienzo mandos-inv solo-tierra">
+                    <div class="bloque-co2">
+                        <div class="fila-slider"><label for="sl-co2">CO₂ en el aire</label><span class="valor-slider" id="val-co2">430 ppm</span></div>
+                        <div class="pista-co2">
+                            <input type="range" id="sl-co2" min="150" max="1000" step="10" value="430">
+                            <span class="marca-co2" style="--v:280" aria-hidden="true"></span><span class="marca-co2" style="--v:430" aria-hidden="true"></span><span class="marca-co2" style="--v:560" aria-hidden="true"></span>
+                        </div>
+                        <div class="ejemplos-co2" role="group" aria-label="Ejemplos">
+                            <button type="button" class="chip-ej" data-ej="sin">Sin gases<small>−18 °C</small></button>
+                            <button type="button" class="chip-ej" data-ej="280">1750<small>280 ppm</small></button>
+                            <button type="button" class="chip-ej" data-ej="430">Hoy<small>430 ppm</small></button>
+                            <button type="button" class="chip-ej" data-ej="560">Doble<small>560 ppm</small></button>
+                        </div>
+                    </div>
+                    <div class="bloque-foton">
+                        <button type="button" id="btn-foton" class="boton-suelto boton-foton" aria-pressed="false" aria-keyshortcuts="F">Seguir un fotón</button>
+                        <p class="nota-mando">su camino completo,<br>paso a paso</p>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-modelo" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Modelo</button>
+                        <button type="button" id="sw-uv" class="interruptor" role="switch" aria-checked="false"><span class="pista-sw" aria-hidden="true"></span>Luz UV y ozono</button>
+                    </div>
+                </div>
+                <!-- Mandos de «El experimento del tubo» -->
+                <div id="mandos-tubo" class="mandos-lienzo mandos-inv solo-tubo">
+                    <div class="bloque-luz">
+                        <span class="rotulo-mando" id="lab-luz">Luz del foco</span>
+                        <div class="carril grande luces" role="radiogroup" aria-labelledby="lab-luz">
+                            <button type="button" class="carril-btn" data-luz="ir" role="radio" aria-checked="true">Infrarroja</button>
+                            <button type="button" class="carril-btn" data-luz="vis" role="radio" aria-checked="false">Visible</button>
+                            <button type="button" class="carril-btn" data-luz="uv" role="radio" aria-checked="false">Ultravioleta</button>
+                        </div>
+                        <p class="nota-mando" id="nota-luz">la que emite cualquier cosa caliente</p>
+                    </div>
+                    <div class="bloque-cant">
+                        <div class="fila-slider"><label for="sl-cant">Cantidad de gas</label><span class="valor-slider" id="val-cant">1,0 atm</span></div>
+                        <input type="range" id="sl-cant" min="0" max="100" step="5" value="100">
+                        <div class="slider-bounds"><span>vacío</span><span>1 atm</span></div>
+                    </div>
+                    <div class="bloque-vaciar">
+                        <button type="button" id="btn-vaciar" class="boton-suelto" aria-keyshortcuts="V">Vaciar el tubo</button>
+                    </div>
+                </div>
+                <!-- Ampliar cada gráfica sobre la escena (y ✕ para volver; también Esc) -->
+                <button type="button" id="zoom-g1" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la primera gráfica" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-g2" class="boton-zoom" aria-pressed="false" aria-label="Ampliar la segunda gráfica" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-cerrar" class="boton-zoom boton-zoom-cerrar" aria-label="Volver a la escena" title="Volver a la escena (Esc)" hidden>✕</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p data-i18n="ayuda-intro">El dibujo <strong>no está a escala</strong>: la atmósfera de verdad es una capa finísima (como la piel de una manzana) y las moléculas son millones de veces más pequeñas.</p>
+        <ul class="key-ideas">
+            <li data-i18n="ayuda-1"><strong>Cada onda es un paquete de luz</strong> (un fotón). Amarillo y corto: luz visible del Sol. Rojo y largo: infrarrojo, la luz que emite cualquier cosa caliente y que nuestros ojos no ven.</li>
+            <li data-i18n="ayuda-2"><strong>El suelo, caliente por el Sol, emite infrarrojo.</strong> El CO₂ y el vapor de agua lo absorben, vibran y el aire lo vuelve a emitir en cualquier dirección: una parte regresa al suelo.</li>
+            <li data-i18n="ayuda-3"><strong>La balanza:</strong> a la izquierda, la energía que entra (luz del Sol absorbida); a la derecha, la que sale (infrarrojo al espacio). Si sale menos de lo que entra, la Tierra se calienta hasta que vuelven a igualarse.</li>
+            <li data-i18n="ayuda-4"><strong>El tiempo va deprisa:</strong> unos 6 años cada segundo. La Tierra de verdad tarda aún más en llegar al equilibrio, porque el océano profundo se calienta durante siglos.</li>
+            <li data-i18n="ayuda-5"><strong>El tubo:</strong> un foco, un tubo de 1 m con el gas y un detector. Las ventanas del tubo son de sal, porque el vidrio corriente no deja pasar el infrarrojo. Así lo midieron Eunice Foote (1856) y John Tyndall (1859).</li>
+            <li data-i18n="ayuda-6"><strong>«Vapor»</strong> es aire húmedo (un 3 % de vapor de agua) y <strong>«Ozono»</strong>, oxígeno con una pizca de ozono (0,05 %): puros no se pueden tener en un tubo a temperatura ambiente.</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>¿El efecto invernadero es malo?</summary><p>No. Pulsa «Sin gases»: sin él la Tierra estaría a −18 °C, helada. El efecto invernadero natural la mantiene a unos 14 °C. El problema es reforzarlo añadiendo CO₂ muy deprisa.</p></details>
+            <details><summary>¿El CO₂ atrapa el calor para siempre?</summary><p>No. Sigue un fotón: el infrarrojo acaba saliendo al espacio, solo que tarda más. Mientras tanto la Tierra se calienta hasta que vuelve a salir tanta energía como entra.</p></details>
+            <details><summary>¿El agujero de la capa de ozono calienta la Tierra?</summary><p>Son dos asuntos distintos. Enciende «Luz UV y ozono»: el ozono frena el ultravioleta del Sol, que daña la piel, pero la temperatura no cambia. El calentamiento se debe al CO₂ y a otros gases que absorben infrarrojo.</p></details>
+            <details><summary>Hay muy poco CO₂ en el aire. ¿Cómo puede influir tanto?</summary><p>Hoy 1 de cada 2300 moléculas del aire es CO₂, pero el otro 99 % (N₂ y O₂) no absorbe nada de infrarrojo: compruébalo en el tubo. Y la atmósfera mide kilómetros, no un metro.</p></details>
+            <details><summary>¿El CO₂ también frena la luz del Sol?</summary><p>No. En el tubo, pon CO₂ y luz visible: pasa el 100 %. El CO₂ es transparente para la luz visible y solo absorbe infrarrojo. Por eso la luz entra sin problema y lo que sale tiene más dificultad.</p></details>
+            <details><summary>¿Funciona igual que un invernadero de cristal?</summary><p>Solo se parece. Un invernadero se calienta sobre todo porque el cristal no deja escapar el aire caliente. En la atmósfera no hay tapa: son las moléculas las que absorben y vuelven a emitir el infrarrojo.</p></details>
+            <details><summary>¿Y si doblamos el CO₂ sube siempre lo mismo?</summary><p>Sí, aproximadamente: cada vez que se dobla, unos 3 °C (entre 2,5 y 4). De 280 a 560 ppm sube lo mismo que de 560 a 1120: cada molécula nueva hace un poco menos de efecto que la anterior.</p></details>
+        </div>
+        <p class="nota fuente-datos" data-i18n="ayuda-fuente"><strong>Datos:</strong> 430 ppm de CO₂ en 2026 (NOAA, Mauna Loa) y 280 ppm en 1750; unos 3 °C por cada duplicación del CO₂ y 1 W/m² de desequilibrio actual (IPCC, sexto informe, y NASA CERES); 240 W/m² de luz del Sol absorbida. Los porcentajes del tubo son orientativos: foco a 100 °C, tubo de 1 m y un modelo de bandas de absorción.</p>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/retos.js"></script>
+    <script src="js/fisica.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="js/escena.js"></script>
+</body>
+</html>
