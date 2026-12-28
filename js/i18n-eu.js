@@ -279,5 +279,6 @@ window.I18N_EU = {
   "pierde {n} W/m²": "{n} W/m² galtzen ditu",
   "medida": "neurria",
   "pasa (%)": "pasatzen da (%)",
-  "ESPACIO": "ESPAZIOA"
+  "ESPACIO": "ESPAZIOA",
+  "Qué se ve": "Zer ikusten da"
 };

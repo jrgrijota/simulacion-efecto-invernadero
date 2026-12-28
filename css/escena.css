@@ -17,7 +17,7 @@ body .barra-sus { min-height: 54px; gap: 10px 12px; flex-wrap: wrap; }
 .barra-sus .carril .punto { background: var(--c) !important; width: 13px; height: 13px; border-color: #071a2b; }
 body .barra-sus .sus-info { margin: 0 0 0 4px; font-size: .95rem; line-height: 1.25; min-width: 150px; }
 body .barra-sus .sus-info strong { font-weight: 600; font-size: 1.02rem; color: var(--title); }
-body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(--muted); }
+body .barra-sus .sus-info em { font-style: normal; font-size: .94rem; color: var(--muted); }
 .acciones-sim { display: flex; gap: 12px; margin-left: auto; }
 .acciones-sim .transporte .boton-suelto { min-width: 0; }
 .acciones-sim .transporte .boton-paso { width: 40px; }
@@ -74,9 +74,9 @@ body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
     height: calc(var(--u) * 40); padding: 0; border-radius: calc(var(--u) * 12);
     border: 1.5px solid var(--line); background: var(--panel); color: var(--title);
-    font: 600 calc(var(--u) * 15) var(--font-fun); line-height: 1.05; cursor: pointer; box-shadow: 0 3px 0 var(--boton-sombra);
+    font: 600 calc(var(--u) * var(--l15)) var(--font-fun); line-height: 1.05; cursor: pointer; box-shadow: 0 3px 0 var(--boton-sombra);
 }
-.chip-ej small { font: 400 calc(var(--u) * 12.5) system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+.chip-ej small { font: 400 calc(var(--u) * var(--l12-5)) system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
 .chip-ej:hover { border-color: var(--accent); }
 .chip-ej[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), 0 3px 0 var(--boton-sombra); }
 .chip-ej:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--boton-sombra); }
@@ -84,7 +84,7 @@ body .barra-sus .sus-info em { font-style: normal; font-size: .9rem; color: var(
 #sl-co2.sin-gases { opacity: .55; }
 /* Seguir un fotón: el botón destacado */
 .bloque-foton { display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--u) * 12); padding-top: calc(var(--u) * 6); text-align: center; }
-.mandos-inv .boton-foton { height: calc(var(--u) * 46); font-size: calc(var(--u) * 17); border-width: 2px; border-color: var(--accent); justify-content: center; padding: 0 calc(var(--u) * 8); }
+.mandos-inv .boton-foton { height: calc(var(--u) * 46); font-size: calc(var(--u) * var(--l17)); border-width: 2px; border-color: var(--accent); justify-content: center; padding: 0 calc(var(--u) * 8); }
 .mandos-inv .boton-foton[aria-pressed="true"] { background: #3a3410; border-color: #ffd84a; color: #ffd84a; }
 body.theme-light .mandos-inv .boton-foton[aria-pressed="true"], body.theme-marca .mandos-inv .boton-foton[aria-pressed="true"] { background: #fff3c4; color: #6b4a00; border-color: #b88a00; }
 body.theme-contrast .mandos-inv .boton-foton[aria-pressed="true"] { background: #000; color: #ffff00; border-color: #ffff00; }
@@ -93,9 +93,9 @@ body.theme-contrast .mandos-inv .boton-foton[aria-pressed="true"] { background: 
 .bloque-luz { display: flex; flex-direction: column; gap: calc(var(--u) * 9); }
 .bloque-luz .rotulo-mando { height: calc(var(--u) * 28); display: flex; align-items: center; }
 .mandos-inv .carril.grande { height: calc(var(--u) * 42); }
-.mandos-inv .carril.grande .carril-btn { font-size: calc(var(--u) * 16); padding: 0 calc(var(--u) * 6); }
+.mandos-inv .carril.grande .carril-btn { font-size: calc(var(--u) * var(--l16)); padding: 0 calc(var(--u) * 6); }
 .bloque-vaciar { display: flex; align-items: center; height: calc(var(--u) * 108); }
-.bloque-vaciar .boton-suelto { width: 100%; justify-content: center; padding: 0 calc(var(--u) * 4); font-size: calc(var(--u) * 15); }
+.bloque-vaciar .boton-suelto { width: 100%; justify-content: center; padding: 0 calc(var(--u) * 4); font-size: calc(var(--u) * var(--l15)); }
 
 /* ── Cómo leer: Piensa y comprueba ── */
 .panel-ayuda .piensa h3 { margin: 0 0 6px; font-size: 1rem; }
@@ -162,8 +162,8 @@ body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px;
     #sw-modelo { display: none; }
     .bloque-vaciar { height: auto; }
     .mandos-inv .valor-slider { font-size: calc(var(--u) * 19) !important; }
-    .chip-ej { font-size: calc(var(--u) * 13.5); }
-    .chip-ej small { font-size: calc(var(--u) * 12); }
+    .chip-ej { font-size: calc(var(--u) * var(--l13-5)); }
+    .chip-ej small { font-size: calc(var(--u) * var(--l12)); }
 }
 
 /* Pantallas medianas: el título no se mete bajo el carril de modos */
@@ -174,3 +174,6 @@ body:not(.theme-contrast):not(.theme-marca) .barra-sup .theme-panel { top: 50px;
     .acciones-sim #btn-equilibrio { min-width: 0; }
     .acciones-sim #btn-reiniciar { min-width: 0; }
 }
+/* letra a 15 px reales: el valor del ejemplo en una sola línea, con algo menos de hueco entre botones */
+.chip-ej, .chip-ej small { white-space: nowrap; }
+.chips-ej { gap: calc(var(--u) * 6); }

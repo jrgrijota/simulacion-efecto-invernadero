@@ -778,7 +778,9 @@ function balance(x, y, w, h, o) {
         });
         forma(`M${X(o.entra)} 40V${46 + 2 * bh + 22}`, { s: THEME.paperInk, sw: 1.6, dash: [4, 4] });
         T(16, 167, o.nota, { fs: 15, w: 700, c: o.col, sys: true, ...fija });
-        T(334, 167, o.nota2, { fs: 15, w: 600, a: 'end', c: THEME.paperInk, sys: true, ...fija });
+        // si las dos notas se pisan (idiomas largos), la segunda sube una línea
+        const pisa = 16 + anchoT(o.nota, { fs: 15, w: 700, sys: true, ...fija }) + 10 > 334 - anchoT(o.nota2, { fs: 15, w: 600, sys: true, ...fija });
+        T(334, pisa ? 146 : 167, o.nota2, { fs: 15, w: 600, a: 'end', c: THEME.paperInk, sys: true, ...fija });
         balancita(382, 149, S.bal);
     });
 }
@@ -828,7 +830,8 @@ function seriesGraficas() {
     return {
         g1: { tipo: 'pct', tit: i18n.t({ ir: 'Infrarrojo que atraviesa el tubo (%)', vis: 'Luz visible que atraviesa el tubo (%)', uv: 'Ultravioleta que atraviesa el tubo (%)' }[S.luz]),
             items: ORDEN_GASES.map(k => [i18n.t(GASES[k].f), S.medido[S.luz][k], GASES[k].col, k === S.gas]) },
-        g2: { tipo: 'l', tit: i18n.t('Con más {g} en el tubo', { g: quien }), ud: i18n.t('pasa (%)'), ux: i18n.t('gas (atm)'), t1: 1, dt: 0.25, ...ej, cursor: S.gasVisto === S.gas ? S.p : 0,
+        g2: { tipo: 'l', tit: i18n.t('Con más {g} en el tubo', { g: quien }), ud: i18n.t('pasa (%)'), ux: i18n.t('gas (atm)'), t1: 1, dt: 0.5,   // marcas cada 0,5: con la letra a 15 px reales «0,75» chocaba con «gas (atm)»
+            ...ej, cursor: S.gasVisto === S.gas ? S.p : 0,
             series: [{ pts, c: THEME.gT, lab: i18n.t('medida'), etq: Math.round(pasaAhora()) + ' %' }] },
     };
 }
