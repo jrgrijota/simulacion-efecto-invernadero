@@ -282,5 +282,8 @@ window.I18N_PT = {
   "medida": "medida",
   "pasa (%)": "passa (%)",
   "ESPACIO": "ESPAÇO",
-  "Qué se ve": "O que se vê"
+  "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráficas": "Gráficos"
 };

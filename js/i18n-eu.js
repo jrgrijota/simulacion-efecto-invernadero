@@ -280,5 +280,8 @@ window.I18N_EU = {
   "medida": "neurria",
   "pasa (%)": "pasatzen da (%)",
   "ESPACIO": "ESPAZIOA",
-  "Qué se ve": "Zer ikusten da"
+  "Qué se ve": "Zer ikusten da",
+  "Experimento": "Esperimentua",
+  "Explicación": "Azalpena",
+  "Gráficas": "Grafikoak"
 };

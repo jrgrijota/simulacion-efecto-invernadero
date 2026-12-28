@@ -281,5 +281,8 @@ window.I18N_EN = {
   "medida": "measured",
   "pasa (%)": "gets through (%)",
   "ESPACIO": "SPACE",
-  "Qué se ve": "What you see"
+  "Qué se ve": "What you see",
+  "Experimento": "Experiment",
+  "Explicación": "Explanation",
+  "Gráficas": "Graphs"
 };
