@@ -279,5 +279,9 @@ window.I18N_GL = {
   "pierde {n} W/m²": "perde {n} W/m²",
   "medida": "medida",
   "pasa (%)": "pasa (%)",
-  "ESPACIO": "ESPAZO"
+  "ESPACIO": "ESPAZO",
+  "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráficas": "Gráficas"
 };
